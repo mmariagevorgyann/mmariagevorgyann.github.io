@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nova Drift — browser arcade game</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="hud">
+      <span>Score <b id="score">0</b></span>
+      <span>Lives <b id="lives" class="lives"></b></span>
+      <span>Best <b id="best">0</b></span>
+    </div>
+    <div class="stage">
+      <canvas id="game" width="800" height="600" aria-label="Nova Drift game"></canvas>
+      <div id="overlay" class="overlay">
+        <h1 id="overlay-title">Nova Drift</h1>
+        <p id="overlay-text">Dodge the asteroids, grab the energy cells.<br>Press Enter or tap to start</p>
+        <p class="keys">Move: arrows / WASD / drag · Pause: P</p>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
