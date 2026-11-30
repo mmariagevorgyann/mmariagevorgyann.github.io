@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Maria Gevorgyan — Full-Stack Developer (Java, Spring Boot, JavaScript)</title>
-  <meta name="description" content="Full-stack developer: Java/Spring Boot backends, JavaScript front ends and browser games, delivered with automated tests.">
+  <title>Maria Gevorgyan — Full-Stack Developer (Node.js, JavaScript, Java)</title>
+  <meta name="description" content="Full-stack developer: Node.js and Java/Spring Boot APIs, real-time apps and interactive 3D websites, delivered with automated tests.">
   <link rel="stylesheet" href="portfolio.css">
 </head>
 <body>
@@ -12,6 +12,7 @@
     <a href="#top" class="logo">Maria Gevorgyan</a>
     <div class="nav-links">
       <a href="#work">Work</a>
+      <a href="#more">More</a>
       <a href="#services">Services</a>
       <a href="#process">Process</a>
       <a href="#contact" class="btn small">Hire me</a>
@@ -19,10 +20,10 @@
   </nav>
 
   <header class="hero" id="top">
-    <p class="eyebrow">Full-stack developer · Java &amp; Spring Boot · JavaScript</p>
-    <h1>I build web apps and games that <span class="hl">work</span> — and I prove it with tests.</h1>
+    <p class="eyebrow">Full-stack developer · Node.js · JavaScript · Java</p>
+    <h1>I build web apps, APIs and 3D websites that <span class="hl">work</span> — and I prove it with tests.</h1>
     <p class="lead">
-      From Spring Boot and Node.js APIs with secure authentication to interactive front ends and HTML5 games. Computer Science at AUA, EPAM Java training.
+      From Node.js and Spring Boot APIs to real-time chat, e-commerce backends and interactive 3D product pages. Computer Science at AUA, EPAM Java training.
       Every project ships with automated tests, clean documentation and clear communication.
     </p>
     <div class="hero-cta">
@@ -30,9 +31,9 @@
       <a href="#contact" class="btn ghost">Start a project</a>
     </div>
     <ul class="proof">
-      <li><b>57</b> automated tests</li>
-      <li><b>94–100%</b> code coverage</li>
-      <li><b>Java + JS</b> API → DB → UI</li>
+      <li><b>200+</b> automated tests &amp; checks</li>
+      <li><b>10</b> projects with source code</li>
+      <li><b>3</b> live demos to open</li>
     </ul>
   </header>
 
@@ -40,6 +41,86 @@
     <section id="work" class="section">
       <h2>Selected work</h2>
       <p class="section-lead">Each project includes source code, tests and a short case study.</p>
+
+      <article class="project">
+        <a class="project-media shot wide" href="https://mmariagevorgyann.github.io/aurel/" target="_blank" rel="noopener">
+          <img src="img/aurel.jpg" alt="Aurel 3D product website: a lip balm tube rendered in 3D next to the brand headline" loading="lazy">
+          <span class="live-badge">Live demo ↗</span>
+        </a>
+        <div class="project-body">
+          <p class="kicker">Interactive 3D website</p>
+          <h3>Aurel</h3>
+          <p>A product landing page where a real-time 3D product follows your scroll, opens its cap and turns as you drag. The whole page changes colour for each flavour. Works on desktop and mobile.</p>
+          <ul class="tags"><li>Three.js</li><li>WebGL</li><li>JavaScript</li><li>Scroll animation</li><li>Responsive</li></ul>
+          <ul class="metrics"><li><b>3D</b> modelled in code</li><li><b>4</b> colour themes</li><li><b>0</b> build step</li></ul>
+          <details>
+            <summary>Case study</summary>
+            <p><b>Challenge:</b> 3D product pages look impressive but often run slowly, break on phones and cover the text.</p>
+            <p><b>Solution:</b> the product is modelled in code (lathe geometry, studio lighting, generated label), each section defines a pose that the camera blends between on scroll, and floating ingredients are placed relative to the screen edges so they never cover the copy.</p>
+            <p><b>Result:</b> a smooth page with mobile-specific poses, a reduced-motion mode and a CSS fallback when WebGL isn't available.</p>
+          </details>
+          <div class="links">
+            <a href="https://mmariagevorgyann.github.io/aurel/" class="btn small" target="_blank" rel="noopener">Open the live site</a>
+            <a href="https://github.com/mmariagevorgyann/aurel" class="btn small ghost">Source code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-media code-media" aria-hidden="true">
+<pre><span class="c">// Reserve stock atomically: two buyers can never</span>
+<span class="c">// both get the last item</span>
+<span class="k">const</span> ok = db.<span class="f">prepare</span>(`
+  UPDATE products SET stock = stock - ?
+  WHERE id = ? AND stock >= ?`).<span class="f">run</span>(qty, id, qty);
+<span class="k">if</span> (ok.changes === <span class="k">0</span>) <span class="k">throw</span> conflict(<span class="f">'Out of stock'</span>);
+
+<span class="c">// Retry-safe checkout</span>
+<span class="k">const</span> prev = orders.<span class="f">byIdempotencyKey</span>(user, key);
+<span class="k">if</span> (prev) <span class="k">return</span> replay(prev);
+
+<span class="c">✔ 10 buyers race for 3 items → exactly 3 win</span>
+<span class="c">✔ 31 tests · 97% line coverage</span></pre>
+        </div>
+        <div class="project-body">
+          <p class="kicker">E-commerce backend · REST API</p>
+          <h3>ShopFlow</h3>
+          <p>An online store backend that handles the hard parts: checkout that can't oversell, retry-safe orders, signed payment webhooks, discount codes and sales reports.</p>
+          <ul class="tags"><li>Node.js</li><li>Express</li><li>SQLite</li><li>JWT</li><li>Webhooks</li><li>OpenAPI</li><li>Docker</li><li>GitHub Actions</li></ul>
+          <ul class="metrics"><li><b>31</b> tests</li><li><b>97%</b> coverage</li><li><b>2</b> roles</li></ul>
+          <details>
+            <summary>Case study</summary>
+            <p><b>Challenge:</b> real stores lose money on race conditions, double charges and fake payment callbacks.</p>
+            <p><b>Solution:</b> atomic stock reservation, an <code>Idempotency-Key</code> header for checkout, HMAC-SHA256 webhook signatures with replay protection, an order state machine with an audit history, and prices computed server-side in integer cents.</p>
+            <p><b>Result:</b> 31 tests, including a concurrency test where 10 buyers race for 3 items, run in CI on Node 22 and 24 plus a Docker build.</p>
+          </details>
+          <div class="links">
+            <a href="https://github.com/mmariagevorgyann/shopflow" class="btn small ghost">Source code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-media shot">
+          <img src="img/livedesk.jpg" alt="LiveDesk agent view: waiting queue, conversation list and a live chat with read receipts" loading="lazy">
+        </div>
+        <div class="project-body">
+          <p class="kicker">Real-time web app · WebSockets</p>
+          <h3>LiveDesk</h3>
+          <p>A customer-support chat: customers open a conversation, it appears live in a shared queue, and an agent claims it and replies in real time with typing indicators and "Seen" receipts.</p>
+          <ul class="tags"><li>Node.js</li><li>WebSockets</li><li>SQLite</li><li>Express</li><li>Vanilla JS</li></ul>
+          <ul class="metrics"><li><b>18</b> tests</li><li><b>0</b> lost messages on reconnect</li></ul>
+          <details>
+            <summary>Case study</summary>
+            <p><b>Challenge:</b> chat apps lose or duplicate messages when a connection drops, and two agents can grab the same customer.</p>
+            <p><b>Solution:</b> every message is acknowledged, unacknowledged ones are resent after reconnect and de-duplicated by a client ID, the client backfills what it missed, and claiming is a single atomic update.</p>
+            <p><b>Result:</b> 18 tests cover delivery, reconnects, claiming races, access control and rate limiting.</p>
+          </details>
+          <div class="links">
+            <a href="https://github.com/mmariagevorgyann/livedesk" class="btn small ghost">Source code</a>
+          </div>
+        </div>
+      </article>
 
       <article class="project">
         <div class="project-media code-media" aria-hidden="true">
@@ -98,55 +179,85 @@
           </div>
         </div>
       </article>
+    </section>
 
-      <article class="project">
-        <div class="project-media">
-          <div class="mock" aria-hidden="true">
-            <div class="mock-bar"><span></span><span></span><span></span></div>
-            <div class="mock-board">
-              <div class="mock-col"><i>To do</i><div class="mock-card"><em class="h"></em></div><div class="mock-card"><em class="m"></em></div><div class="mock-card"><em class="l"></em></div></div>
-              <div class="mock-col"><i>In progress</i><div class="mock-card"><em class="h"></em></div><div class="mock-card"><em class="m"></em></div></div>
-              <div class="mock-col"><i>Done</i><div class="mock-card"><em class="l"></em></div></div>
-            </div>
+    <section id="more" class="section">
+      <h2>More projects</h2>
+      <div class="cards">
+        <article class="card">
+          <img src="img/layerpaint.jpg" alt="LayerPaint preview" loading="lazy">
+          <div class="card-body">
+            <h3>LayerPaint</h3>
+            <p class="stack">JavaScript · Canvas · PWA</p>
+            <p>Paint-by-layers drawing app with live, pixel-level accuracy scoring. Installable and works offline.</p>
+            <div class="links"><a href="https://mmariagevorgyann.github.io/layerpaint/" class="btn small" target="_blank" rel="noopener">Play it</a><a href="https://github.com/mmariagevorgyann/layerpaint" class="btn small ghost">Source code</a></div>
           </div>
-        </div>
-        <div class="project-body">
-          <p class="kicker">Full-stack web app</p>
-          <h3>TaskBoard</h3>
-          <p>A Kanban task manager with a REST API, SQLite database and a responsive front end. Create, prioritise, search and move tasks across columns.</p>
-          <ul class="tags"><li>Node.js</li><li>Express</li><li>SQLite</li><li>REST API</li><li>Integration tests</li></ul>
-          <ul class="metrics"><li><b>20</b> tests</li><li><b>94%</b> coverage</li><li><b>7</b> endpoints</li></ul>
-          <details>
-            <summary>Case study</summary>
-            <p><b>Challenge:</b> build a small app the way a production app should be built: secure, validated and testable.</p>
-            <p><b>Solution:</b> a layered design (routes → validation → data access), parameterised SQL, a field whitelist against mass assignment, and consistent JSON errors. The database is injected, so every test runs against a fresh in-memory DB.</p>
-            <p><b>Result:</b> unit and HTTP integration tests cover the happy paths and edge cases: malformed JSON, invalid IDs, SQL wildcard search, and 404s.</p>
-          </details>
-          <div class="links">
-            <a href="https://github.com/mmariagevorgyann/taskboard" class="btn small ghost">Source code</a>
+        </article>
+        <article class="card">
+          <img src="img/citypulse.jpg" alt="CityPulse API preview" loading="lazy">
+          <div class="card-body">
+            <h3>CityPulse API</h3>
+            <p class="stack">Node.js · Express · API integration</p>
+            <p>Combines 3 public APIs (geocoding, weather, exchange rates) with caching, retries, timeouts and rate limiting. 21 tests.</p>
+            <div class="links"><a href="https://github.com/mmariagevorgyann/city-pulse-api" class="btn small ghost">Source code</a></div>
           </div>
-        </div>
-      </article>
+        </article>
+        <article class="card">
+          <img src="img/qa.jpg" alt="TaskBoard QA preview" loading="lazy">
+          <div class="card-body">
+            <h3>TaskBoard QA</h3>
+            <p class="stack">Playwright · API testing · QA</p>
+            <p>Test plan, 5 bug reports with steps to reproduce, and 53 automated API and UI checks on desktop and mobile.</p>
+            <div class="links"><a href="https://github.com/mmariagevorgyann/taskboard-qa" class="btn small ghost">Source code</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="img/csv.jpg" alt="CSV Cleaner preview" loading="lazy">
+          <div class="card-body">
+            <h3>CSV Cleaner</h3>
+            <p class="stack">Node.js · CLI · Data cleaning</p>
+            <p>Command-line tool that validates and cleans messy CSV exports and outputs CSV, JSON or SQL. 22 tests.</p>
+            <div class="links"><a href="https://github.com/mmariagevorgyann/csv-cleaner" class="btn small ghost">Source code</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="img/taskboard.jpg" alt="TaskBoard preview" loading="lazy">
+          <div class="card-body">
+            <h3>TaskBoard</h3>
+            <p class="stack">Node.js · Express · SQLite</p>
+            <p>Full-stack Kanban app with a REST API, SQLite and a responsive front end. 20 tests, 94% coverage.</p>
+            <div class="links"><a href="https://github.com/mmariagevorgyann/taskboard" class="btn small ghost">Source code</a></div>
+          </div>
+        </article>
+      </div>
     </section>
 
     <section id="services" class="section alt">
       <h2>What I can do for you</h2>
       <div class="grid4">
         <div class="service">
-          <h3>Java &amp; Spring Boot backends</h3>
-          <p>REST APIs, authentication (JWT, Spring Security), JPA/Hibernate, SQL databases, and bug fixing in existing Java code.</p>
+          <h3>Backends &amp; REST APIs</h3>
+          <p>Node.js/Express and Java/Spring Boot APIs, authentication (JWT, roles), SQL databases, and bug fixing in existing code.</p>
         </div>
         <div class="service">
           <h3>Full-stack web apps</h3>
           <p>Node.js/Express APIs, JavaScript and TypeScript front ends, dashboards and admin panels, built end to end.</p>
         </div>
         <div class="service">
-          <h3>Browser & mobile-friendly games</h3>
-          <p>HTML5 canvas games, prototypes and interactive experiences with smooth controls on any device.</p>
+          <h3>Interactive &amp; 3D websites</h3>
+          <p>Three.js/WebGL product pages, scroll animations, landing pages and HTML5 canvas games that run smoothly on any device.</p>
+        </div>
+        <div class="service">
+          <h3>Real-time features</h3>
+          <p>WebSocket chat, live updates, notifications and presence, built to survive dropped connections.</p>
+        </div>
+        <div class="service">
+          <h3>API integration &amp; scripts</h3>
+          <p>Connecting third-party APIs, payment webhooks, data cleaning and automation scripts.</p>
         </div>
         <div class="service">
           <h3>Testing &amp; QA</h3>
-          <p>JUnit, Mockito and JavaScript tests for your existing code, coverage reports, and finding and fixing bugs.</p>
+          <p>Playwright, JUnit, Mockito and Node test suites, API testing, and clear bug reports with steps to reproduce.</p>
         </div>
       </div>
     </section>
