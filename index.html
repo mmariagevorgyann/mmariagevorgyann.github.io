@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Maria Gevorgyan — Full-Stack Developer (React, Node.js, TypeScript, Java)</title>
-  <meta name="description" content="Full-stack developer: React and TypeScript front ends, Node.js and Java/Spring Boot APIs, real-time apps and interactive 3D websites, delivered with automated tests.">
+  <title>Maria Gevorgyan — Full-Stack Developer (React, React Native, Node.js, Python, Java)</title>
+  <meta name="description" content="Full-stack developer: React and React Native front ends, Node.js, Python/FastAPI and Java/Spring Boot APIs, real-time apps and interactive 3D websites, delivered with automated tests.">
   <link rel="stylesheet" href="portfolio.css">
 </head>
 <body>
@@ -20,10 +20,10 @@
   </nav>
 
   <header class="hero" id="top">
-    <p class="eyebrow">Full-stack developer · React · Node.js · TypeScript · Java</p>
+    <p class="eyebrow">Full-stack developer · React · React Native · Node.js · Python · Java</p>
     <h1>I build web apps, APIs and 3D websites that <span class="hl">work</span> — and I prove it with tests.</h1>
     <p class="lead">
-      From React dashboards and Node.js or Spring Boot APIs to real-time chat, e-commerce backends and interactive 3D product pages. Computer Science at AUA, EPAM Java training.
+      From React dashboards and React Native apps to Node.js, FastAPI or Spring Boot APIs, real-time chat, e-commerce backends and interactive 3D product pages. Computer Science at AUA, EPAM Java training.
       Every project ships with automated tests, clean documentation and clear communication.
     </p>
     <div class="hero-cta">
@@ -31,9 +31,9 @@
       <a href="#contact" class="btn ghost">Start a project</a>
     </div>
     <ul class="proof">
-      <li><b>200+</b> automated tests &amp; checks</li>
-      <li><b>11</b> projects with source code</li>
-      <li><b>4</b> live demos to open</li>
+      <li><b>270+</b> automated tests &amp; checks</li>
+      <li><b>12</b> projects with source code</li>
+      <li><b>5</b> live demos to open</li>
     </ul>
   </header>
 
@@ -89,6 +89,30 @@
           </div>
         </div>
       </article>
+      <article class="project">
+        <a class="project-media shot wide" href="https://mmariagevorgyann.github.io/matchday/" target="_blank" rel="noopener">
+          <img src="img/matchday.jpg" alt="Matchday mobile app: match list with odds, a bet slip for a 2-fold accumulator and the My bets screen" loading="lazy">
+          <span class="live-badge">Live demo ↗</span>
+        </a>
+        <div class="project-body">
+          <p class="kicker">Python + React Native · Sports betting demo</p>
+          <h3>Matchday</h3>
+          <p>A sports betting app with play credits: a FastAPI backend and a React Native (Expo) app for iOS, Android and the web. Players build singles and accumulators on a bet slip, bets settle automatically when results come in, and every balance change is in a wallet ledger.</p>
+          <ul class="tags"><li>Python</li><li>FastAPI</li><li>SQLAlchemy</li><li>React Native</li><li>Expo</li><li>TypeScript</li><li>TanStack Query</li><li>pytest</li></ul>
+          <ul class="metrics"><li><b>74</b> tests</li><li><b>3</b> platforms</li><li><b>CI</b> + auto-deploy</li></ul>
+          <details>
+            <summary>Case study</summary>
+            <p><b>Challenge:</b> betting apps go wrong in small ways that cost trust: float rounding in payouts, odds that change silently between tap and confirm, double taps that spend twice, and accumulators with a cancelled match.</p>
+            <p><b>Solution:</b> credits and odds stored as integers, a 409 response with old and new odds that the app shows for the player to accept, the stake taken in one conditional <code>UPDATE</code>, and settlement rules where a cancelled leg counts as 1.00. Python and TypeScript tests run the same shared odds cases, so the slip always shows what the server pays.</p>
+            <p><b>Result:</b> 40 API tests and 34 app tests in CI, and a web build that runs the same screens against an in-browser demo API, so anyone can try it without a server.</p>
+          </details>
+          <div class="links">
+            <a href="https://mmariagevorgyann.github.io/matchday/" class="btn small" target="_blank" rel="noopener">Open the live demo</a>
+            <a href="https://github.com/mmariagevorgyann/matchday" class="btn small ghost">Source code</a>
+          </div>
+        </div>
+      </article>
+
 
       <article class="project">
         <div class="project-media code-media" aria-hidden="true">
@@ -261,11 +285,11 @@
       <div class="grid4">
         <div class="service">
           <h3>Backends &amp; REST APIs</h3>
-          <p>Node.js/Express and Java/Spring Boot APIs, authentication (JWT, roles), SQL databases, and bug fixing in existing code.</p>
+          <p>Node.js/Express, Python/FastAPI and Java/Spring Boot APIs, authentication (JWT, roles), SQL databases, and bug fixing in existing code.</p>
         </div>
         <div class="service">
-          <h3>Full-stack web apps</h3>
-          <p>React + TypeScript front ends, dashboards and admin panels connected to Node.js/Express APIs, built end to end.</p>
+          <h3>Full-stack web &amp; mobile apps</h3>
+          <p>React + TypeScript front ends, dashboards and admin panels, and React Native (Expo) apps for iOS and Android, connected to your API and built end to end.</p>
         </div>
         <div class="service">
           <h3>Interactive &amp; 3D websites</h3>
