@@ -31,9 +31,9 @@
       <a href="#contact" class="btn ghost">Start a project</a>
     </div>
     <ul class="proof">
-      <li><b>270+</b> automated tests &amp; checks</li>
-      <li><b>12</b> projects with source code</li>
-      <li><b>5</b> live demos to open</li>
+      <li><b>310+</b> automated tests &amp; checks</li>
+      <li><b>13</b> projects with source code</li>
+      <li><b>6</b> live demos to open</li>
     </ul>
   </header>
 
@@ -109,6 +109,29 @@
           <div class="links">
             <a href="https://mmariagevorgyann.github.io/matchday/" class="btn small" target="_blank" rel="noopener">Open the live demo</a>
             <a href="https://github.com/mmariagevorgyann/matchday" class="btn small ghost">Source code</a>
+          </div>
+        </div>
+      </article>
+      <article class="project">
+        <a class="project-media shot wide" href="https://mmariagevorgyann.github.io/kestrel/" target="_blank" rel="noopener">
+          <img src="img/kestrel.jpg" alt="Kestrel backtest report: equity of three trading strategies compared with buy and hold on BTCUSDT" loading="lazy">
+          <span class="live-badge">Live report ↗</span>
+        </a>
+        <div class="project-body">
+          <p class="kicker">Python · Trading bot</p>
+          <h3>Kestrel</h3>
+          <p>A Python trading bot for crypto: it backtests strategies on real Binance candles, checks them on data they were not tuned on, and paper trades them on live candles with simulated money. Position sizing, ATR stop losses, fees, slippage and a drawdown kill switch are built in.</p>
+          <ul class="tags"><li>Python</li><li>pandas</li><li>Backtesting</li><li>Risk management</li><li>Paper trading</li><li>pytest</li><li>GitHub Actions</li></ul>
+          <ul class="metrics"><li><b>48</b> tests</li><li><b>3</b> strategies</li><li><b>CI</b> + live report</li></ul>
+          <details>
+            <summary>Case study</summary>
+            <p><b>Challenge:</b> trading backtests often look better than reality: they trade on prices the bot could not have seen yet, ignore fees and slippage, assume perfect stop fills, and pick parameters that only fit the past.</p>
+            <p><b>Solution:</b> orders fill at the next bar's open with fees and slippage, gapped stops fill at the open, a test proves no strategy uses future candles, and parameters are chosen on 70% of the data and checked once on the other 30%. Backtests and paper trading run through the same engine, and paper trading saves its state atomically so it can restart without repeating a trade.</p>
+            <p><b>Result:</b> 48 tests in CI and an HTML report rebuilt on every push. On 3 years of BTC data the trend strategy kept its worst drawdown to 12% against 55% for buy and hold. The bot only paper trades and never places real orders.</p>
+          </details>
+          <div class="links">
+            <a href="https://mmariagevorgyann.github.io/kestrel/" class="btn small" target="_blank" rel="noopener">Open the live report</a>
+            <a href="https://github.com/mmariagevorgyann/kestrel" class="btn small ghost">Source code</a>
           </div>
         </div>
       </article>
@@ -301,7 +324,7 @@
         </div>
         <div class="service">
           <h3>API integration &amp; scripts</h3>
-          <p>Connecting third-party APIs, payment webhooks, data cleaning and automation scripts.</p>
+          <p>Connecting third-party APIs, payment webhooks, data cleaning, automation scripts, and Python trading bots with backtesting and paper trading.</p>
         </div>
         <div class="service">
           <h3>Testing &amp; QA</h3>
