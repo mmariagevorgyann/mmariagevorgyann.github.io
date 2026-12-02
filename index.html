@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Maria Gevorgyan — Full-Stack Developer (Node.js, JavaScript, Java)</title>
-  <meta name="description" content="Full-stack developer: Node.js and Java/Spring Boot APIs, real-time apps and interactive 3D websites, delivered with automated tests.">
+  <title>Maria Gevorgyan — Full-Stack Developer (React, Node.js, TypeScript, Java)</title>
+  <meta name="description" content="Full-stack developer: React and TypeScript front ends, Node.js and Java/Spring Boot APIs, real-time apps and interactive 3D websites, delivered with automated tests.">
   <link rel="stylesheet" href="portfolio.css">
 </head>
 <body>
@@ -20,10 +20,10 @@
   </nav>
 
   <header class="hero" id="top">
-    <p class="eyebrow">Full-stack developer · Node.js · JavaScript · Java</p>
+    <p class="eyebrow">Full-stack developer · React · Node.js · TypeScript · Java</p>
     <h1>I build web apps, APIs and 3D websites that <span class="hl">work</span> — and I prove it with tests.</h1>
     <p class="lead">
-      From Node.js and Spring Boot APIs to real-time chat, e-commerce backends and interactive 3D product pages. Computer Science at AUA, EPAM Java training.
+      From React dashboards and Node.js or Spring Boot APIs to real-time chat, e-commerce backends and interactive 3D product pages. Computer Science at AUA, EPAM Java training.
       Every project ships with automated tests, clean documentation and clear communication.
     </p>
     <div class="hero-cta">
@@ -32,8 +32,8 @@
     </div>
     <ul class="proof">
       <li><b>200+</b> automated tests &amp; checks</li>
-      <li><b>10</b> projects with source code</li>
-      <li><b>3</b> live demos to open</li>
+      <li><b>11</b> projects with source code</li>
+      <li><b>4</b> live demos to open</li>
     </ul>
   </header>
 
@@ -62,6 +62,30 @@
           <div class="links">
             <a href="https://mmariagevorgyann.github.io/aurel/" class="btn small" target="_blank" rel="noopener">Open the live site</a>
             <a href="https://github.com/mmariagevorgyann/aurel" class="btn small ghost">Source code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project">
+        <a class="project-media shot wide" href="https://mmariagevorgyann.github.io/shopflow-admin/" target="_blank" rel="noopener">
+          <img src="img/shopflow-admin.jpg" alt="ShopFlow Admin dashboard: revenue, orders, a daily revenue chart and low-stock alerts" loading="lazy">
+          <span class="live-badge">Live demo ↗</span>
+        </a>
+        <div class="project-body">
+          <p class="kicker">React + TypeScript · Admin dashboard</p>
+          <h3>ShopFlow Admin</h3>
+          <p>The admin front end for my ShopFlow store API: a sales dashboard with a revenue chart, product management with search, filters and validated forms, and an order workflow with status history.</p>
+          <ul class="tags"><li>React 19</li><li>TypeScript</li><li>TanStack Query</li><li>React Router</li><li>Vite</li><li>Vitest</li><li>Testing Library</li></ul>
+          <ul class="metrics"><li><b>38</b> tests</li><li><b>~90%</b> coverage</li><li><b>CI</b> + auto-deploy</li></ul>
+          <details>
+            <summary>Case study</summary>
+            <p><b>Challenge:</b> admin panels get messy fast: stale data after edits, flickering tables, forms that only fail after a round trip, and screens that break when a token expires.</p>
+            <p><b>Solution:</b> server state in TanStack Query with mutations that refresh exactly the affected data, filters kept in the URL, client-side validation that matches the API rules, and one typed <code>Api</code> interface with two implementations: the real HTTP client and an in-browser demo API.</p>
+            <p><b>Result:</b> a fast, accessible dashboard that works against the real backend or as a standalone demo, covered by 38 unit and whole-app tests that run in CI before every deploy.</p>
+          </details>
+          <div class="links">
+            <a href="https://mmariagevorgyann.github.io/shopflow-admin/" class="btn small" target="_blank" rel="noopener">Open the live demo</a>
+            <a href="https://github.com/mmariagevorgyann/shopflow-admin" class="btn small ghost">Source code</a>
           </div>
         </div>
       </article>
@@ -241,7 +265,7 @@
         </div>
         <div class="service">
           <h3>Full-stack web apps</h3>
-          <p>Node.js/Express APIs, JavaScript and TypeScript front ends, dashboards and admin panels, built end to end.</p>
+          <p>React + TypeScript front ends, dashboards and admin panels connected to Node.js/Express APIs, built end to end.</p>
         </div>
         <div class="service">
           <h3>Interactive &amp; 3D websites</h3>
